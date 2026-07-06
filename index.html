@@ -9,6 +9,23 @@
   <meta property="og:description" content="Craftsmanship. Detail. Legacy. Custom homes built to last generations.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="index.css">
+  <!--
+    IMAGE MANIFEST — When ready, drop these files into the /images/ folder:
+    ─────────────────────────────────────────────────────────────────────────
+    logo.png                  — Wayne Street Builders logo (800×800)
+    hero-poster.jpg           — Video poster / fallback image (1920×1080)
+    hero-video.mp4            — Background hero video (720p)
+    service-custom-homes.jpg  — Custom Homes service card
+    service-renovations.jpg   — Major Renovations service card
+    service-additions.png     — Home Additions service card
+    service-kitchen-bath.png  — Kitchen & Bath Remodels service card
+    service-structures.jpg    — Accessory Structures service card
+    gallery-exterior.jpg      — Gallery exterior shot (landscape)
+    gallery-interior.jpg      — Gallery interior shot
+    houzz-logo.png            — Houzz logo (optional)
+    ─────────────────────────────────────────────────────────────────────────
+    Then uncomment the local src attributes and remove the Wix CDN URLs.
+  -->
   <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/8ea3ef_1ae63e2a47054e238ca87bbfeb174ddc~mv2.png/v1/fill/w_32,h_32,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders.png">
 </head>
 <body>
@@ -19,8 +36,8 @@
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <a href="#" class="logo" id="logo-link" aria-label="Wayne Street Builders - Home">
-        <img src="https://static.wixstatic.com/media/8ea3ef_1ae63e2a47054e238ca87bbfeb174ddc~mv2.png/v1/fill/w_110,h_110,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders.png"
-             alt="Wayne Street Builders Logo" width="110" height="110">
+        <img src="https://static.wixstatic.com/media/8ea3ef_1ae63e2a47054e238ca87bbfeb174ddc~mv2.png/v1/fill/w_120,h_120,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders.png"
+             alt="Wayne Street Builders Logo" width="120" height="120">
       </a>
       <button class="hamburger" id="hamburger-btn" aria-label="Toggle Navigation" aria-expanded="false">
         <span></span>
@@ -56,10 +73,10 @@
       </div>
       <div class="hero-overlay"></div>
       <div class="hero-content">
-        <h6 class="hero-tagline">CRAFTSMANSHIP &nbsp;|&nbsp; DETAIL &nbsp;|&nbsp; LEGACY</h6>
+        <p class="hero-tagline">CRAFTSMANSHIP &nbsp;|&nbsp; DETAIL &nbsp;|&nbsp; LEGACY</p>
         <h1 class="hero-title">CRAFTING HOMES<br>THAT LAST GENERATIONS</h1>
       </div>
-      <div class="hero-scroll-indicator">
+      <div class="hero-scroll-indicator" aria-hidden="true">
         <span>Scroll</span>
         <div class="scroll-line"></div>
       </div>
@@ -76,19 +93,19 @@
           <h2 class="values-title">The Wayne Street Difference</h2>
         </div>
         <div class="values-grid">
-          <!-- Value 1: Built on Integrity -->
+          <!-- Value 1 -->
           <div class="value-card reveal reveal-delay-1">
             <p class="value-card-label">BUILT ON INTEGRITY</p>
             <h3 class="value-card-title">Transparency at Every Step</h3>
             <p class="value-card-text">At Wayne Street Builders, integrity is the foundation of everything we do. Through transparent communication and open-book project management, our clients always know where their investment is going and how their project is progressing.</p>
           </div>
-          <!-- Value 2: Collaborative Building -->
+          <!-- Value 2 -->
           <div class="value-card reveal reveal-delay-2">
             <p class="value-card-label">COLLABORATIVE BUILDING</p>
             <h3 class="value-card-title">A Process Built Around You</h3>
             <p class="value-card-text">Every home we build is a collaboration. We work closely with homeowners, architects, and craftsmen to ensure that each project reflects the vision, lifestyle, and needs of the people who will live there.</p>
           </div>
-          <!-- Value 3: Quality That Lasts -->
+          <!-- Value 3 -->
           <div class="value-card reveal reveal-delay-3">
             <p class="value-card-label">QUALITY THAT LASTS</p>
             <h3 class="value-card-title">Quality Without Compromise</h3>
@@ -271,19 +288,13 @@
 
       // ── Header Scroll Effect ──
       const header = document.getElementById('site-header');
-      let lastScrollY = 0;
 
       const handleScroll = () => {
-        const scrollY = window.scrollY;
-        if (scrollY > 60) {
-          header.classList.add('scrolled');
-        } else {
-          header.classList.remove('scrolled');
-        }
-        lastScrollY = scrollY;
+        header.classList.toggle('scrolled', window.scrollY > 50);
       };
 
       window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
 
       // ── Hamburger Menu Toggle ──
       const hamburger = document.getElementById('hamburger-btn');
@@ -300,20 +311,21 @@
 
       hamburger.addEventListener('click', toggleMenu);
 
-      // Close menu when clicking nav links
+      // Close menu on nav link click
       document.querySelectorAll('.nav-menu a').forEach(link => {
-        link.addEventListener('click', (e) => {
+        link.addEventListener('click', () => {
           if (menuOpen) toggleMenu();
         });
       });
 
-      // Close menu on Escape key
+      // Close on Escape
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && menuOpen) toggleMenu();
       });
 
-      // ── Scroll Reveal Animation ──
+      // ── Scroll Reveal ──
       const revealElements = document.querySelectorAll('.reveal');
+
       const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -322,37 +334,48 @@
           }
         });
       }, {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
       });
 
       revealElements.forEach(el => revealObserver.observe(el));
 
-      // ── Smooth Scroll for Anchor Links ──
+      // ── Smooth Scroll ──
       document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', (e) => {
-          const targetId = anchor.getAttribute('href');
-          if (targetId === '#') return;
+          const href = anchor.getAttribute('href');
+          if (href === '#') return;
           e.preventDefault();
-          const target = document.querySelector(targetId);
+          const target = document.querySelector(href);
           if (target) {
-            target.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start'
+            const headerOffset = 80;
+            const elementPosition = target.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.scrollY - headerOffset;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
             });
           }
         });
       });
 
-      // ── Parallax effect on hero ──
+      // ── Hero Parallax ──
       const heroContent = document.querySelector('.hero-content');
+      const heroIndicator = document.querySelector('.hero-scroll-indicator');
+
       window.addEventListener('scroll', () => {
         const scrollY = window.scrollY;
         const heroHeight = window.innerHeight;
         if (scrollY < heroHeight) {
           const progress = scrollY / heroHeight;
-          heroContent.style.transform = `translateY(${scrollY * 0.3}px)`;
-          heroContent.style.opacity = 1 - progress * 1.2;
+          const translateY = scrollY * 0.35;
+          const opacity = Math.max(0, 1 - progress * 1.5);
+          heroContent.style.transform = `translateY(${translateY}px)`;
+          heroContent.style.opacity = opacity;
+          if (heroIndicator) {
+            heroIndicator.style.opacity = Math.max(0, 1 - progress * 3);
+          }
         }
       }, { passive: true });
 
