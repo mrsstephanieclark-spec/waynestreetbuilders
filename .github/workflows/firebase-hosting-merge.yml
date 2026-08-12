@@ -13,5 +13,5 @@ jobs:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_WAYNESTREETBUILDERS }}'
           channelId: live
-          projectId: waynestreetbuilders
+          projectId: waynestreetbui
           target: waynestreetbui
