@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "waynestreetbui",
     "public": ".",
     "ignore": [
       "firebase.json",
