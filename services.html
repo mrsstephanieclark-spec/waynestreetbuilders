@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — Wayne Street Builders</title>
+  <meta name="description" content="Explore custom home building, major renovations, home additions, kitchen & bathroom remodels, accessory structures, and smart home integration by Wayne Street Builders.">
+  <meta property="og:title" content="Services — Wayne Street Builders">
+  <meta property="og:description" content="Your Vision. Our Craft. / One Complete Project. Exceptional craftsman residential construction in Goshen, IN.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/8ea3ef_1ae63e2a47054e238ca87bbfeb174ddc~mv2.png/v1/fill/w_32,h_32,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders.png">
+  <style>
+    /* Page specific overrides for Services */
+    .services-page-header {
+      padding: clamp(100px, 15vh, 160px) 0 clamp(40px, 5vw, 60px);
+      background: linear-gradient(180deg, var(--color-black) 0%, var(--color-charcoal) 100%);
+      text-align: center;
+      position: relative;
+    }
+    .services-page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--color-accent), transparent);
+    }
+    .services-eyebrow {
+      font-family: var(--font-heading);
+      font-size: clamp(11px, 1vw, 13px);
+      font-weight: 500;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 16px;
+    }
+    .services-heading {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 64px);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: var(--color-cream);
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.15;
+    }
+
+    /* Grid for 6 services */
+    .services-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background-color: var(--color-black);
+    }
+
+    /* Index Badge */
+    .service-card-index {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+
+    /* Ken Burns Desktop Hover */
+    .service-card-image img {
+      transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+    }
+
+    /* Mobile Accordion Styles */
+    @media (max-width: 900px) {
+      .services-grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .services-grid-6 {
+        grid-template-columns: 1fr;
+      }
+      .service-card {
+        aspect-ratio: auto;
+        min-height: 220px;
+      }
+      .service-card-content {
+        transform: translateY(0);
+        position: relative;
+        background: rgba(12, 11, 9, 0.95);
+        padding: 24px;
+      }
+      .service-card-image {
+        position: relative;
+        height: 240px;
+      }
+      .service-card-desc {
+        opacity: 0.85;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.4s ease;
+        margin-top: 0;
+      }
+      .service-card.expanded .service-card-desc {
+        opacity: 1;
+        max-height: 300px;
+        margin-top: 12px;
+      }
+      .service-card-accordion-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-heading);
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        color: var(--color-accent);
+        text-transform: uppercase;
+        margin-top: 12px;
+      }
+      .service-card-accordion-toggle::after {
+        content: '+';
+        font-size: 14px;
+        transition: transform 0.3s ease;
+      }
+      .service-card.expanded .service-card-accordion-toggle::after {
+        content: '−';
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+       ═══════════════════════════════════════════ -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo" id="logo-link" aria-label="Wayne Street Builders - Home">
+        <img src="https://static.wixstatic.com/media/8ea3ef_1ae63e2a47054e238ca87bbfeb174ddc~mv2.png/v1/fill/w_120,h_120,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders.png"
+             alt="Wayne Street Builders Logo" width="120" height="120">
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle Navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-screen Navigation Overlay -->
+  <nav class="nav-overlay" id="nav-overlay" aria-label="Main Navigation">
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="index.html" data-nav="home">Home</a></li>
+      <li><a href="services.html" class="active" data-nav="services">Services</a></li>
+      <li><a href="index.html#values" data-nav="build">Build</a></li>
+      <li><a href="index.html#gallery" data-nav="projects">Projects</a></li>
+      <li><a href="about.html" data-nav="about">About</a></li>
+      <li><a href="contact.html" data-nav="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- ═══════════════════════════════════════════
+         SERVICES PAGE HEADER
+         ═══════════════════════════════════════════ -->
+    <section class="services-page-header">
+      <div class="container">
+        <p class="services-eyebrow reveal">OUR SERVICES</p>
+        <h1 class="services-heading reveal reveal-delay-1">Your Vision. Our Craft.<br>One Complete Project.</h1>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SERVICES GRID (6 Services)
+         ═══════════════════════════════════════════ -->
+    <section class="services-section" id="services">
+      <div class="services-grid-6">
+        
+        <!-- Service 01: Custom Homes -->
+        <article class="service-card reveal">
+          <div class="service-card-image">
+            <img src="https://static.wixstatic.com/media/8ea3ef_1912b54699c6424e925503b3f507c23e~mv2.jpg/v1/fill/w_600,h_800,al_c,q_80,enc_avif,quality_auto/Wayne%20Street%20Builders%20Luxury%20Craftsman%20Homes-3.jpg"
+                 alt="Wayne Street Builders Custom Craftsman Home" loading="lazy" width="600" height="800">
+          </div>
+          <div class="service-card-content">
+            <p class="service-card-index">01</p>
+            <h3 class="service-card-title">Custom Homes</h3>
+            <p class="service-card-desc">Custom homes thoughtfully designed and built to reflect each client's vision, with craftsmanship and attention to detail that ensure lasting quality.</p>
+            <span class="service-card-accordion-toggle">Learn More</span>
+          </div>
+        </article>
+
+        <!-- Service 02: Major Home Renovations -->
+        <article class="service-card reveal reveal-delay-1">
+          <div class="service-card-image">
+            <img src="https://static.wixstatic.com/media/8ea3ef_46b1912a8c774aa09d9aab91b640697c~mv2.jpg/v1/fill/w_600,h_800,al_c,q_80,enc_avif,quality_auto/Wayne%20Street%20Builders.jpg"
+                 alt="Wayne Street Builders Major Home Renovation" loading="lazy" width="600" height="800">
+          </div>
+          <div class="service-card-content">
+            <p class="service-card-index">02</p>
+            <h3 class="service-card-title">Major Home Renovations</h3>
+            <p class="service-card-desc">Transforming existing homes through thoughtful renovations that enhance both function and design while preserving the character and structure of the original home.</p>
+            <span class="service-card-accordion-toggle">Learn More</span>
+          </div>
+        </article>
+
+        <!-- Service 03: Home Additions -->
+        <article class="service-card reveal reveal-delay-2">
+          <div class="service-card-image">
+            <img src="https://static.wixstatic.com/media/8ea3ef_1159efbbb1304706b51afa5f2f17531e~mv2.png/v1/fill/w_600,h_800,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders%2C%20custom%20craftsman%20luxury%20homes.png"
+                 alt="Wayne Street Builders Home Addition" loading="lazy" width="600" height="800">
+          </div>
+          <div class="service-card-content">
+            <p class="service-card-index">03</p>
+            <h3 class="service-card-title">Home Additions</h3>
+            <p class="service-card-desc">Expanding living spaces with carefully integrated additions that feel seamless with the existing architecture while meeting the evolving needs of the homeowner.</p>
+            <span class="service-card-accordion-toggle">Learn More</span>
+          </div>
+        </article>
+
+        <!-- Service 04: Kitchen & Bathroom Remodels -->
+        <article class="service-card reveal">
+          <div class="service-card-image">
+            <img src="https://static.wixstatic.com/media/8ea3ef_9cf53fef2edc4421b769256f8547e51b~mv2.png/v1/fill/w_600,h_800,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders%20Luxury%20Craftsman%20Homes.png"
+                 alt="Wayne Street Builders Kitchen and Bathroom Remodel" loading="lazy" width="600" height="800">
+          </div>
+          <div class="service-card-content">
+            <p class="service-card-index">04</p>
+            <h3 class="service-card-title">Kitchen &amp; Bathroom Remodels</h3>
+            <p class="service-card-desc">High-quality kitchen and bathroom renovations focused on craftsmanship, functionality, and elevated finishes that bring lasting value to the home.</p>
+            <span class="service-card-accordion-toggle">Learn More</span>
+          </div>
+        </article>
+
+        <!-- Service 05: Accessory Structures -->
+        <article class="service-card reveal reveal-delay-1">
+          <div class="service-card-image">
+            <img src="https://static.wixstatic.com/media/8ea3ef_67329529f8e04df3afc5dc8e073953dd~mv2.jpg/v1/fill/w_600,h_800,al_c,q_80,enc_avif,quality_auto/Wayne%20Street%20Builders.jpg"
+                 alt="Wayne Street Builders Accessory Structures" loading="lazy" width="600" height="800">
+          </div>
+          <div class="service-card-content">
+            <p class="service-card-index">05</p>
+            <h3 class="service-card-title">Accessory Structures</h3>
+            <p class="service-card-desc">Design and construction of complementary structures including: Barns, Detached garages, Guest houses, Home gyms, Specialty buildings, and more.</p>
+            <span class="service-card-accordion-toggle">Learn More</span>
+          </div>
+        </article>
+
+        <!-- Service 06: Smart Home Integration -->
+        <article class="service-card reveal reveal-delay-2">
+          <div class="service-card-image">
+            <img src="https://static.wixstatic.com/media/8ea3ef_24b040eb86fb4435843db1041c312cd4~mv2.jpg/v1/fill/w_600,h_800,al_c,q_80,enc_avif,quality_auto/Wayne%20Street%20Builders%20Luxury%20Craftsman%20Homes-2.jpg"
+                 alt="Wayne Street Builders Smart Home Integration" loading="lazy" width="600" height="800">
+          </div>
+          <div class="service-card-content">
+            <p class="service-card-index">06</p>
+            <h3 class="service-card-title">Smart Home Integration</h3>
+            <p class="service-card-desc">We thoughtfully integrate smart home features into our builds, including whole home audio, surveillance, and networking. As a Sonos-integrated builder, we design spaces where technology enhances the way you live—seamlessly and without disruption to the aesthetic.</p>
+            <span class="service-card-accordion-toggle">Learn More</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CTA SECTION
+         ═══════════════════════════════════════════ -->
+    <section class="about-cta-section">
+      <div class="container">
+        <div class="section-divider reveal"></div>
+        <p class="about-label reveal">START YOUR PROJECT</p>
+        <p class="about-text reveal">Dedicated to delivering excellence, innovative designs, and meaningful client relationships in every project.</p>
+        <a href="contact.html" class="btn reveal" aria-label="Contact Wayne Street Builders">
+          CONTACT US
+          <span class="btn-arrow"></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════ -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <img src="https://static.wixstatic.com/media/8ea3ef_1ae63e2a47054e238ca87bbfeb174ddc~mv2.png/v1/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders.png"
+               alt="Wayne Street Builders Logo" width="80" height="80">
+          <p>Crafting luxury homes with integrity, collaboration, and uncompromising quality since day one.</p>
+        </div>
+
+        <!-- Navigation Column -->
+        <div class="footer-nav">
+          <h4 class="footer-heading">Navigate</h4>
+          <ul class="footer-links" id="footer-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="index.html#values">Build</a></li>
+            <li><a href="index.html#gallery">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Column -->
+        <div class="footer-contact">
+          <h4 class="footer-heading">Contact</h4>
+          <a href="mailto:info@waynestreetbuilders.com">info@waynestreetbuilders.com</a>
+          <p>Wayne Street Builders LLC</p>
+        </div>
+
+        <!-- Social Column -->
+        <div class="footer-connect">
+          <h4 class="footer-heading">Connect</h4>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/waynestreetbuilders/" target="_blank" rel="noopener noreferrer" aria-label="Follow Wayne Street Builders on Instagram">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+            </a>
+            <a href="https://www.houzz.com/professionals/general-contractors/wayne-street-builders-llc-pfvwus-pf~405581263" target="_blank" rel="noopener noreferrer" aria-label="View Wayne Street Builders on Houzz">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.5 0L5 3.5V10l3.75-2V4.5l3.75-2v6l-3.75 2V14l7.5-4V3.5L12.5 0zM12.5 10.5L8.75 12.5V19L12.5 21l3.75-2v-6.5l-3.75 2z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2024 Wayne Street Builders LLC. All Rights Reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Terms &amp; Conditions</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+       ═══════════════════════════════════════════ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Header Scroll Effect
+      const header = document.getElementById('site-header');
+      const handleScroll = () => {
+        header.classList.toggle('scrolled', window.scrollY > 50);
+      };
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // Hamburger Menu Toggle
+      const hamburger = document.getElementById('hamburger-btn');
+      const navOverlay = document.getElementById('nav-overlay');
+      let menuOpen = false;
+
+      const toggleMenu = () => {
+        menuOpen = !menuOpen;
+        hamburger.classList.toggle('active', menuOpen);
+        navOverlay.classList.toggle('active', menuOpen);
+        hamburger.setAttribute('aria-expanded', menuOpen);
+        document.body.style.overflow = menuOpen ? 'hidden' : '';
+      };
+
+      hamburger.addEventListener('click', toggleMenu);
+
+      document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (menuOpen) toggleMenu();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuOpen) toggleMenu();
+      });
+
+      // Scroll Reveal
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // Mobile Accordion Toggle for Service Cards
+      const serviceCards = document.querySelectorAll('.service-card');
+      serviceCards.forEach(card => {
+        card.addEventListener('click', () => {
+          if (window.innerWidth <= 768) {
+            const isExpanded = card.classList.contains('expanded');
+            serviceCards.forEach(c => c.classList.remove('expanded'));
+            if (!isExpanded) {
+              card.classList.add('expanded');
+            }
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
