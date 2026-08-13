@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Wayne Street Builders</title>
+  <meta name="description" content="Explore custom craftsman residential projects by Wayne Street Builders. Every detail built to last generations in Goshen, IN.">
+  <meta property="og:title" content="Projects — Wayne Street Builders">
+  <meta property="og:description" content="Where Every Detail Has a Place. Portfolio of custom luxury homes and major renovations.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/8ea3ef_1ae63e2a47054e238ca87bbfeb174ddc~mv2.png/v1/fill/w_32,h_32,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders.png">
+  <style>
+    /* Projects Page Specific Styles */
+    .projects-page-header {
+      padding: clamp(100px, 15vh, 160px) 0 clamp(40px, 5vw, 60px);
+      background: linear-gradient(180deg, var(--color-black) 0%, var(--color-charcoal) 100%);
+      text-align: center;
+      position: relative;
+    }
+    .projects-page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--color-accent), transparent);
+    }
+    .projects-eyebrow {
+      font-family: var(--font-heading);
+      font-size: clamp(11px, 1vw, 13px);
+      font-weight: 500;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 16px;
+    }
+    .projects-heading {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 64px);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: var(--color-cream);
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.15;
+    }
+
+    /* Vertical Stack of Large Full-Width Project Cards */
+    .projects-stack-section {
+      padding: clamp(40px, 5vw, 80px) 0;
+      background-color: var(--color-black);
+    }
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(32px, 5vw, 64px);
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--content-padding);
+    }
+
+    .project-card-full {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(184, 151, 58, 0.12);
+      background-color: var(--color-charcoal);
+      cursor: pointer;
+      transition: border-color var(--transition-medium), transform var(--transition-medium), box-shadow var(--transition-medium);
+    }
+    .project-card-full:hover {
+      border-color: rgba(184, 151, 58, 0.35);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px var(--color-accent-subtle);
+    }
+
+    .project-card-full-image {
+      position: relative;
+      width: 100%;
+      height: clamp(380px, 55vh, 650px);
+      overflow: hidden;
+    }
+    .project-card-full-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+      filter: brightness(0.7) saturate(0.85);
+    }
+    .project-card-full:hover .project-card-full-image img {
+      transform: scale(1.06);
+      filter: brightness(0.65) saturate(1);
+    }
+
+    /* Dark Overlay */
+    .project-card-full-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(12, 11, 9, 0.95) 0%,
+        rgba(12, 11, 9, 0.35) 50%,
+        transparent 100%
+      );
+      z-index: 1;
+    }
+
+    /* Info Bar Overlay */
+    .project-card-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: clamp(24px, 4vw, 48px);
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+    .project-card-details {
+      max-width: 700px;
+    }
+    .project-card-category {
+      font-family: var(--font-heading);
+      font-size: clamp(10px, 0.9vw, 12px);
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+    .project-card-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.5vw, 48px);
+      font-weight: 400;
+      color: var(--color-white);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+    .project-card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-cream);
+      border: 1px solid rgba(184, 151, 58, 0.4);
+      padding: 12px 24px;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .project-card-full:hover .project-card-action {
+      background: var(--color-accent);
+      color: var(--color-black);
+      border-color: var(--color-accent);
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 11, 9, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+      padding: 24px;
+    }
+    .lightbox-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .lightbox-content {
+      max-width: 1100px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+      border: 1px solid rgba(184, 151, 58, 0.2);
+    }
+    .lightbox-caption {
+      margin-top: 16px;
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.5vw, 32px);
+      color: var(--color-cream);
+      text-align: center;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -44px;
+      right: 0;
+      font-size: 36px;
+      color: var(--color-stone);
+      background: none;
+      border: none;
+      cursor: pointer;
+      line-height: 1;
+      transition: color var(--transition-fast);
+    }
+    .lightbox-close:hover {
+      color: var(--color-accent);
+    }
+
+    @media (max-width: 768px) {
+      .project-card-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .project-card-full-image {
+        height: 320px;
+      }
+      .project-card-action {
+        padding: 8px 18px;
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+       ═══════════════════════════════════════════ -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo" id="logo-link" aria-label="Wayne Street Builders - Home">
+        <img src="https://static.wixstatic.com/media/8ea3ef_1ae63e2a47054e238ca87bbfeb174ddc~mv2.png/v1/fill/w_120,h_120,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders.png"
+             alt="Wayne Street Builders Logo" width="120" height="120">
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle Navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-screen Navigation Overlay -->
+  <nav class="nav-overlay" id="nav-overlay" aria-label="Main Navigation">
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="index.html" data-nav="home">Home</a></li>
+      <li><a href="services.html" data-nav="services">Services</a></li>
+      <li><a href="index.html#values" data-nav="build">Build</a></li>
+      <li><a href="projects.html" class="active" data-nav="projects">Projects</a></li>
+      <li><a href="about.html" data-nav="about">About</a></li>
+      <li><a href="contact.html" data-nav="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- ═══════════════════════════════════════════
+         PROJECTS PAGE HEADER
+         ═══════════════════════════════════════════ -->
+    <section class="projects-page-header">
+      <div class="container">
+        <p class="projects-eyebrow reveal">OUR PROJECTS</p>
+        <h1 class="projects-heading reveal reveal-delay-1">Where Every Detail Has a Place</h1>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         VERTICAL STACK OF FULL-WIDTH PROJECT CARDS
+         ═══════════════════════════════════════════ -->
+    <section class="projects-stack-section">
+      <div class="projects-stack">
+
+        <!-- Project Card 1: Leeper Ave. Kitchen Remodel -->
+        <article class="project-card-full reveal" data-title="Leeper Ave. Kitchen Remodel" data-img="https://static.wixstatic.com/media/8ea3ef_9cf53fef2edc4421b769256f8547e51b~mv2.png/v1/fill/w_1400,h_900,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders%20Luxury%20Craftsman%20Homes.png">
+          <div class="project-card-full-image">
+            <img src="https://static.wixstatic.com/media/8ea3ef_9cf53fef2edc4421b769256f8547e51b~mv2.png/v1/fill/w_1200,h_800,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders%20Luxury%20Craftsman%20Homes.png"
+                 alt="Leeper Ave. Kitchen Remodel" loading="lazy" width="1200" height="800">
+          </div>
+          <div class="project-card-info">
+            <div class="project-card-details">
+              <p class="project-card-category">KITCHEN REMODEL &nbsp;|&nbsp; GOSHEN, IN</p>
+              <h2 class="project-card-title">Leeper Ave. Kitchen Remodel</h2>
+            </div>
+            <span class="project-card-action">View Gallery</span>
+          </div>
+        </article>
+
+        <!-- Project Card 2: Bristol Countryside -->
+        <article class="project-card-full reveal reveal-delay-1" data-title="Bristol Countryside" data-img="https://static.wixstatic.com/media/8ea3ef_561466f6043f4e8e866581f445859e2c~mv2.jpg/v1/fill/w_1400,h_900,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders%20Luxury%20Craftsman%20Homes_edited_edited.jpg">
+          <div class="project-card-full-image">
+            <img src="https://static.wixstatic.com/media/8ea3ef_561466f6043f4e8e866581f445859e2c~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders%20Luxury%20Craftsman%20Homes_edited_edited.jpg"
+                 alt="Bristol Countryside" loading="lazy" width="1200" height="800">
+          </div>
+          <div class="project-card-info">
+            <div class="project-card-details">
+              <p class="project-card-category">CUSTOM CRAFTSMAN ESTATE &nbsp;|&nbsp; BRISTOL, IN</p>
+              <h2 class="project-card-title">Bristol Countryside</h2>
+            </div>
+            <span class="project-card-action">View Gallery</span>
+          </div>
+        </article>
+
+        <!-- Project Card 3: The Modern Prairie Home -->
+        <article class="project-card-full reveal reveal-delay-2" data-title="The Modern Prairie Home" data-img="https://static.wixstatic.com/media/8ea3ef_1912b54699c6424e925503b3f507c23e~mv2.jpg/v1/fill/w_1400,h_900,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders%20Luxury%20Craftsman%20Homes-3.jpg">
+          <div class="project-card-full-image">
+            <img src="https://static.wixstatic.com/media/8ea3ef_1912b54699c6424e925503b3f507c23e~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_80,enc_avif,quality_auto/Wayne%20Street%20Builders%20Luxury%20Craftsman%20Homes-3.jpg"
+                 alt="The Modern Prairie Home" loading="lazy" width="1200" height="800">
+          </div>
+          <div class="project-card-info">
+            <div class="project-card-details">
+              <p class="project-card-category">NEW CUSTOM BUILD &nbsp;|&nbsp; GOSHEN, IN</p>
+              <h2 class="project-card-title">The Modern Prairie Home</h2>
+            </div>
+            <span class="project-card-action">View Gallery</span>
+          </div>
+        </article>
+
+        <!-- Project Card 4: Modern Lake House -->
+        <article class="project-card-full reveal reveal-delay-1" data-title="Modern Lake House" data-img="https://static.wixstatic.com/media/8ea3ef_24b040eb86fb4435843db1041c312cd4~mv2.jpg/v1/fill/w_1400,h_900,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders%20Luxury%20Craftsman%20Homes-2.jpg">
+          <div class="project-card-full-image">
+            <img src="https://static.wixstatic.com/media/8ea3ef_24b040eb86fb4435843db1041c312cd4~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_80,enc_avif,quality_auto/Wayne%20Street%20Builders%20Luxury%20Craftsman%20Homes-2.jpg"
+                 alt="Modern Lake House" loading="lazy" width="1200" height="800">
+          </div>
+          <div class="project-card-info">
+            <div class="project-card-details">
+              <p class="project-card-category">WATERFRONT RESIDENCE &nbsp;|&nbsp; LAKE WAWASEE, IN</p>
+              <h2 class="project-card-title">Modern Lake House</h2>
+            </div>
+            <span class="project-card-action">View Gallery</span>
+          </div>
+        </article>
+
+        <!-- Project Card 5: Notre Dame Townhouse -->
+        <article class="project-card-full reveal reveal-delay-2" data-title="Notre Dame Townhouse" data-img="https://static.wixstatic.com/media/8ea3ef_46b1912a8c774aa09d9aab91b640697c~mv2.jpg/v1/fill/w_1400,h_900,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders.jpg">
+          <div class="project-card-full-image">
+            <img src="https://static.wixstatic.com/media/8ea3ef_46b1912a8c774aa09d9aab91b640697c~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_80,enc_avif,quality_auto/Wayne%20Street%20Builders.jpg"
+                 alt="Notre Dame Townhouse" loading="lazy" width="1200" height="800">
+          </div>
+          <div class="project-card-info">
+            <div class="project-card-details">
+              <p class="project-card-category">MAJOR RENOVATION &nbsp;|&nbsp; SOUTH BEND, IN</p>
+              <h2 class="project-card-title">Notre Dame Townhouse</h2>
+            </div>
+            <span class="project-card-action">View Gallery</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CTA SECTION
+         ═══════════════════════════════════════════ -->
+    <section class="about-cta-section">
+      <div class="container">
+        <div class="section-divider reveal"></div>
+        <p class="about-label reveal">START YOUR PROJECT</p>
+        <p class="about-text reveal">Dedicated to delivering excellence, innovative designs, and meaningful client relationships in every project.</p>
+        <a href="contact.html" class="btn reveal" aria-label="Contact Wayne Street Builders">
+          CONTACT US
+          <span class="btn-arrow"></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightbox-modal" aria-hidden="true" role="dialog">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close Lightbox">&times;</button>
+      <img src="" alt="" id="lightbox-img" class="lightbox-img">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════ -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <img src="https://static.wixstatic.com/media/8ea3ef_1ae63e2a47054e238ca87bbfeb174ddc~mv2.png/v1/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/Wayne%20Street%20Builders.png"
+               alt="Wayne Street Builders Logo" width="80" height="80">
+          <p>Crafting luxury homes with integrity, collaboration, and uncompromising quality since day one.</p>
+        </div>
+
+        <!-- Navigation Column -->
+        <div class="footer-nav">
+          <h4 class="footer-heading">Navigate</h4>
+          <ul class="footer-links" id="footer-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="index.html#values">Build</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Column -->
+        <div class="footer-contact">
+          <h4 class="footer-heading">Contact</h4>
+          <a href="mailto:info@waynestreetbuilders.com">info@waynestreetbuilders.com</a>
+          <p>Wayne Street Builders LLC</p>
+        </div>
+
+        <!-- Social Column -->
+        <div class="footer-connect">
+          <h4 class="footer-heading">Connect</h4>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/waynestreetbuilders/" target="_blank" rel="noopener noreferrer" aria-label="Follow Wayne Street Builders on Instagram">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+            </a>
+            <a href="https://www.houzz.com/professionals/general-contractors/wayne-street-builders-llc-pfvwus-pf~405581263" target="_blank" rel="noopener noreferrer" aria-label="View Wayne Street Builders on Houzz">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.5 0L5 3.5V10l3.75-2V4.5l3.75-2v6l-3.75 2V14l7.5-4V3.5L12.5 0zM12.5 10.5L8.75 12.5V19L12.5 21l3.75-2v-6.5l-3.75 2z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2024 Wayne Street Builders LLC. All Rights Reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Terms &amp; Conditions</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+       ═══════════════════════════════════════════ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Header Scroll Effect
+      const header = document.getElementById('site-header');
+      const handleScroll = () => {
+        header.classList.toggle('scrolled', window.scrollY > 50);
+      };
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // Hamburger Menu Toggle
+      const hamburger = document.getElementById('hamburger-btn');
+      const navOverlay = document.getElementById('nav-overlay');
+      let menuOpen = false;
+
+      const toggleMenu = () => {
+        menuOpen = !menuOpen;
+        hamburger.classList.toggle('active', menuOpen);
+        navOverlay.classList.toggle('active', menuOpen);
+        hamburger.setAttribute('aria-expanded', menuOpen);
+        document.body.style.overflow = menuOpen ? 'hidden' : '';
+      };
+
+      hamburger.addEventListener('click', toggleMenu);
+
+      document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (menuOpen) toggleMenu();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuOpen) toggleMenu();
+      });
+
+      // Scroll Reveal
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // Lightbox Modal for Project Cards
+      const modal = document.getElementById('lightbox-modal');
+      const modalImg = document.getElementById('lightbox-img');
+      const modalCaption = document.getElementById('lightbox-caption');
+      const modalClose = document.getElementById('lightbox-close');
+
+      document.querySelectorAll('.project-card-full').forEach(card => {
+        card.addEventListener('click', () => {
+          const title = card.getAttribute('data-title');
+          const imgSrc = card.getAttribute('data-img');
+
+          modalImg.src = imgSrc;
+          modalImg.alt = title;
+          modalCaption.textContent = title;
+
+          modal.classList.add('active');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      const closeModal = () => {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+      });
+    });
+  </script>
+
+</body>
+</html>
